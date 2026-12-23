@@ -112,11 +112,14 @@
 
   /* ---------- Hero game ---------- */
   const hero = $('hero'), sky = $('sky'), status = $('lit');
-  const FALL = .42;               // seconds from the moon to the clouds
+  const GRAVITY = 3750;           // same as in Gapdrop, in px per second squared
   let view, town, townH, stars, size, moonX, moonY, rowY, rowH;
   let clouds = [], scroll = 0, block = null, bits = [], rest = 1, glow = 0;
   let base = 9, won = 0, lit = 0, tries = 0, touched = false, paused = still.matches, seen = true, last = 0;
 
+  // Distance and time from the moon to the clouds. Phones have a much shorter drop.
+  const reach = () => rowY - size / 2 - moonY;
+  const fallTime = () => Math.sqrt(2 * reach() / GRAVITY);
   const shown = () => base + won;
   const speed = () => Math.min(150 + lit * 3, 240) * (view.w < 700 ? .8 : 1);
   const say = () => {
@@ -247,9 +250,8 @@
     grow();
     if (block) {
       block.t += dt;
-      const p = block.t / FALL;
-      block.y = moonY + (rowY - size / 2 - moonY) * p * p;
-      if (p >= 1 && !block.done) {
+      block.y = moonY + GRAVITY * block.t * block.t / 2;
+      if (block.y - moonY >= reach() && !block.done) {
         tries++;
         // Judge at the middle of the pass so near misses go the player's way.
         if (clear(scroll + speed() * .04)) block.done = true;
@@ -259,10 +261,10 @@
         if (block.done) score();
         block = null;
       }
-    } else if (rest < 1) rest = Math.min(1, rest + dt * 5);
+    } else if (rest < 1) rest = Math.min(1, rest + dt * 8);
     else if (!touched) {
       // Until someone taps, the page plays by itself.
-      const lead = scroll + speed() * (FALL + .04);
+      const lead = scroll + speed() * (fallTime() + .04);
       const next = clouds.find((k) => k.x + k.w + k.gap - lead > moonX);
       if (next && Math.abs(next.x + next.w + next.gap / 2 - lead - moonX) < 4) drop();
     }
@@ -273,7 +275,7 @@
 
   const loop = (now) => {
     if (paused || !seen) { last = 0; return; }
-    if (last) step(Math.min((now - last) / 1000, .034));
+    if (last) step(Math.min((now - last) / 1000, .05));
     last = now;
     paint();
     requestAnimationFrame(loop);
