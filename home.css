@@ -6,8 +6,6 @@
   --deep: #0c1a6b;
   --block: #ffeb00;
   --block-edge: #b8a600;
-  --moon-radius: 0;
-  --moon-turn: 0deg;
   --display: "Anybody", "Avenir Next", "Segoe UI", Roboto, sans-serif;
   --text: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
@@ -27,8 +25,8 @@ p { margin: 0; text-wrap: pretty; }
 .skip { position: absolute; left: 12px; top: -80px; z-index: 9; background: #fff; color: #000; padding: 10px 16px; }
 .skip:focus { top: 12px; }
 
-/* The block: logo, moon and game piece. Its colour and shape follow the chosen skin. */
-.moon { display: inline-block; width: .82em; height: .82em; background: var(--block); border-radius: var(--moon-radius); rotate: var(--moon-turn); transition: background .2s, border-radius .2s, rotate .2s; }
+/* The studio's logo. The moon in the hero is drawn in home.js. */
+.moon { display: inline-block; flex: none; width: 1.25em; height: 1.25em; background: url(/assets/moon.svg) center / contain no-repeat; }
 
 .key { font: 700 1.0625rem/1 var(--display); color: #14120a; background: var(--block); border: 0; border-radius: 12px; padding: 17px 24px; min-height: 52px; cursor: pointer; text-decoration: none; box-shadow: 0 5px 0 var(--block-edge); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .key:hover { translate: 0 1px; box-shadow: 0 4px 0 var(--block-edge); }
@@ -177,5 +175,5 @@ tbody th { font: 800 1.5rem/1.1 var(--display); width: 20%; }
 @keyframes rise { from { translate: 0 var(--from); } to { translate: 0 0; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .water, .moon { transition: none; }
+  .water { transition: none; }
 }

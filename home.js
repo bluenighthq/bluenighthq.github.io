@@ -21,7 +21,7 @@
     return seed / 2147483647;
   };
 
-  /* ---------- Skins: colours and shapes from the game's shop ---------- */
+  /* ---------- Skins: from the game's shop. The hero moon takes their colour. ---------- */
   const skins = [
     { id: 'Classic', c: '#ffeb00', edge: '#b8a600', shape: 'square' },
     { id: 'Mint', c: '#5cf2b8', edge: '#2f9f74', shape: 'rounded' },
@@ -48,8 +48,6 @@
       skin = s;
       root.style.setProperty('--block', s.c);
       root.style.setProperty('--block-edge', s.edge);
-      root.style.setProperty('--moon-radius', radius[s.shape]);
-      root.style.setProperty('--moon-turn', turn[s.shape]);
       paint();
       paintTown();
     });
@@ -135,7 +133,7 @@
     while (end < scroll + view.w + 400) {
       const w = size * (2.5 + Math.random() * 2.6);
       const gap = size * (2.1 + Math.random() * .9);
-      clouds.push({ x: end, w, gap, puff: .12 + Math.random() * .3, puffW: .3 + Math.random() * .28 });
+      clouds.push({ x: end, w, gap, puff: .1 + Math.random() * .22, puffW: .32 + Math.random() * .14 });
       end += w + gap;
     }
     while (clouds.length && clouds[0].x + clouds[0].w + clouds[0].gap < scroll - 60) clouds.shift();
@@ -168,13 +166,14 @@
     paint();
   };
 
-  const shape = (c, x, y, s) => {
+  // The studio's crescent, the same path as assets/moon.svg.
+  const crescent = new Path2D('M13.63 1.05A11 11 0 1 0 21.75 18.1A9.46 9.46 0 1 1 13.63 1.05Z');
+  const drawMoon = (c, x, y, s) => {
     c.save();
     c.translate(x, y);
-    if (skin.shape === 'diamond') { c.rotate(Math.PI / 4); s *= .86; }
-    c.beginPath();
-    c.roundRect(-s / 2, -s / 2, s, s, skin.shape === 'circle' ? s / 2 : skin.shape === 'rounded' ? s * .28 : 0);
-    c.fill();
+    c.scale(s / 18.5, s / 18.5);
+    c.translate(-11.7, -12);
+    c.fill(crescent);
     c.restore();
   };
 
@@ -191,29 +190,32 @@
 
     drawTown(c, town, h, shown(), glow);
 
-    // Trail, then the moon, then clouds in front of a block that is passing through.
+    // Faint copies trail behind a falling moon. Clouds are drawn after it, so it passes behind them.
+    c.fillStyle = skin.c;
     if (block && !block.hit) {
-      const from = moonY, to = block.y;
-      const t = c.createLinearGradient(0, from, 0, to);
-      t.addColorStop(0, skin.c + '00');
-      t.addColorStop(1, skin.c + '88');
-      c.fillStyle = t;
-      c.fillRect(moonX - size * .36, from, size * .72, to - from);
-      c.fillStyle = skin.c;
-      shape(c, moonX, block.y, size);
+      c.globalCompositeOperation = 'screen';
+      for (let i = 3; i > 0; i--) {
+        const y = block.y - i * size * .62;
+        if (y < moonY) continue;
+        c.globalAlpha = .4 - i * .1;
+        drawMoon(c, moonX, y, size * (1 - i * .08));
+      }
+      c.globalCompositeOperation = 'source-over';
+      c.globalAlpha = 1;
+      drawMoon(c, moonX, block.y, size);
     }
     if (rest > 0) {
-      c.fillStyle = skin.c;
-      shape(c, moonX, moonY, size * rest);
+      drawMoon(c, moonX, moonY, size * rest);
     }
 
     for (const k of clouds) {
       const x = k.x - scroll;
       c.fillStyle = '#c9d6ff';
-      c.fillRect(x, rowY, k.w, rowH);
-      c.fillRect(x + k.w * k.puff, rowY - rowH * .6, k.w * k.puffW, rowH * .62);
-      c.fillStyle = '#9db2f7';
-      c.fillRect(x, rowY + rowH * .7, k.w, rowH * .3);
+      c.beginPath();
+      c.roundRect(x, rowY, k.w, rowH, rowH / 2);
+      c.roundRect(x + k.w * k.puff, rowY - rowH * .7, k.w * k.puffW, rowH * 1.4, rowH * .7);
+      c.roundRect(x + k.w * (k.puff + k.puffW * .7), rowY - rowH * .35, k.w * k.puffW * .6, rowH, rowH * .5);
+      c.fill();
     }
     c.fillStyle = skin.c;
     for (const b of bits) {
@@ -228,7 +230,9 @@
   };
   const clear = (at) => clouds.some((k) => {
     const l = k.x + k.w - at, r = l + k.gap;
-    return l - 5 <= moonX - size / 2 && moonX + size / 2 <= r + 5;
+    // Cloud ends are round, so a moon that only brushes one still gets through.
+    const slack = size * .15;
+    return l - slack <= moonX - size / 2 && moonX + size / 2 <= r + slack;
   });
   const score = () => {
     // Playing by itself, the page leaves at least half the town dark for the visitor.
