@@ -48,6 +48,7 @@
       skin = s;
       root.style.setProperty('--block', s.c);
       root.style.setProperty('--block-edge', s.edge);
+      tint();
       paint();
       paintTown();
     });
@@ -166,15 +167,38 @@
     paint();
   };
 
-  // The studio's crescent, the same path as assets/moon.svg.
-  const crescent = new Path2D('M13.63 1.05A11 11 0 1 0 21.75 18.1A9.46 9.46 0 1 1 13.63 1.05Z');
+  // The moon's face is a grey picture, tinted with a pale version of the skin's colour.
+  const face = new Image();
+  const tinted = document.createElement('canvas');
+  const tint = () => {
+    const c = tinted.getContext('2d');
+    const all = [0, 0, tinted.width = tinted.height = 256, 256];
+    c.fillStyle = skin.c;
+    c.fillRect(...all);
+    c.fillStyle = 'rgba(255,243,220,.62)';
+    c.fillRect(...all);
+    if (face.naturalWidth) {
+      c.globalCompositeOperation = 'multiply';
+      c.drawImage(face, ...all);
+    }
+    c.globalCompositeOperation = 'destination-in';
+    c.fillStyle = '#000';
+    c.beginPath();
+    c.arc(128, 128, 127.5, 0, 7);
+    c.fill();
+  };
+  face.onload = () => { tint(); paint(); };
+  face.src = '/assets/moon-full.webp';
+  tint();
+
   const drawMoon = (c, x, y, s) => {
-    c.save();
-    c.translate(x, y);
-    c.scale(s / 18.5, s / 18.5);
-    c.translate(-11.7, -12);
-    c.fill(crescent);
-    c.restore();
+    const g = c.createRadialGradient(x, y, s * .45, x, y, s * 1.15);
+    g.addColorStop(0, 'rgba(255,248,225,.3)');
+    g.addColorStop(.35, 'rgba(255,248,225,.1)');
+    g.addColorStop(1, 'rgba(255,248,225,0)');
+    c.fillStyle = g;
+    c.fillRect(x - s * 1.2, y - s * 1.2, s * 2.4, s * 2.4);
+    c.drawImage(tinted, x - s / 2, y - s / 2, s, s);
   };
 
   const paint = () => {
@@ -190,18 +214,21 @@
 
     drawTown(c, town, h, shown(), glow);
 
-    // Faint copies trail behind a falling moon. Clouds are drawn after it, so it passes behind them.
-    c.fillStyle = skin.c;
+    // A falling moon leaves a streak. Clouds are drawn after it, so it passes behind them.
     if (block && !block.hit) {
+      const top = Math.max(moonY, block.y - size * 3);
+      const t = c.createLinearGradient(0, top, 0, block.y);
+      t.addColorStop(0, skin.c + '00');
+      t.addColorStop(1, skin.c + '88');
+      c.fillStyle = t;
       c.globalCompositeOperation = 'screen';
-      for (let i = 3; i > 0; i--) {
-        const y = block.y - i * size * .62;
-        if (y < moonY) continue;
-        c.globalAlpha = .4 - i * .1;
-        drawMoon(c, moonX, y, size * (1 - i * .08));
-      }
+      c.beginPath();
+      c.moveTo(moonX - size * .48, block.y);
+      c.lineTo(moonX - size * .12, top);
+      c.lineTo(moonX + size * .12, top);
+      c.lineTo(moonX + size * .48, block.y);
+      c.fill();
       c.globalCompositeOperation = 'source-over';
-      c.globalAlpha = 1;
       drawMoon(c, moonX, block.y, size);
     }
     if (rest > 0) {
