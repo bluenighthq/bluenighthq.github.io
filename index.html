@@ -2,50 +2,167 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BlueNight Studio</title>
-<link rel="stylesheet" href="/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BlueNight Studio: apps and games for iPhone and Android</title>
+<meta name="description" content="BlueNight Studio makes Gapdrop, a one-tap arcade game, and Clyro, a voice recorder that removes background noise.">
+<link rel="canonical" href="https://bluenighthq.github.io/">
+<meta name="theme-color" content="#2340d8">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bluenighthq.github.io/">
+<meta property="og:title" content="BlueNight Studio">
+<meta property="og:description" content="Small apps and games for iPhone and Android.">
+<meta property="og:image" content="https://bluenighthq.github.io/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..125,500..900&display=swap">
+<link rel="stylesheet" href="/home.css">
+<script src="/home.js" defer></script>
 </head>
 <body>
-<main>
-  <header>
-    <div class="brand"><span class="block"></span><a href="/">BlueNight Studio</a></div>
+<a class="skip" href="#apps">Skip to the apps</a>
+
+<div class="hero" id="hero">
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <header class="wrap top">
+    <a class="brand" href="/"><i class="moon"></i>BlueNight Studio</a>
+    <nav aria-label="Apps">
+      <a href="#gapdrop"><img src="/assets/gapdrop-icon.webp" alt="" width="30" height="30"><span>Gapdrop</span></a>
+<!-- Hydri: hidden until it is on the App Store
+      <a href="#hydri"><img src="/assets/hydri-icon.webp" alt="" width="30" height="30"><span>Hydri</span></a>
+-->
+      <a href="#clyro"><img src="/assets/clyro-icon.webp" alt="" width="30" height="30"><span>Clyro</span></a>
+    </nav>
   </header>
 
-  <h1>BlueNight Studio</h1>
-  <p class="muted">Small apps and games for iPhone and Android.</p>
-
-  <section class="card">
-    <h2>Clyro</h2>
-    <p>A voice recorder that cleans up your recordings: remove background noise, trim, even out the volume and share.</p>
-    <div class="links">
-      <a href="https://apps.apple.com/app/id6835718177">App Store</a>
-      <a href="/clyro/support/">Support</a>
-      <a href="/clyro/privacy/">Privacy Policy</a>
+  <div class="wrap pitch">
+    <h1>Small apps and games for iPhone and Android</h1>
+    <p>A one-tap arcade game and a voice recorder. This page plays a little too: drop the moon through a gap in the clouds and a window lights up.</p>
+    <div class="row">
+      <button class="key" id="drop" type="button">Drop the moon</button>
+      <a class="plain" href="#apps">See the apps</a>
     </div>
-  </section>
+  </div>
 
-  <section class="card">
-    <h2>Gapdrop</h2>
-    <p>A one-tap arcade timing game: drop the block through every gap.</p>
-    <div class="links">
-      <a href="https://apps.apple.com/app/id1011670103">App Store</a>
-      <a href="https://play.google.com/store/apps/details?id=com.bluenight.gapdrop">Google Play</a>
-      <a href="/gapdrop/support/">Support</a>
-      <a href="/gapdrop/privacy/">Privacy Policy</a>
+  <div class="wrap status">
+    <p id="lit" role="status"></p>
+    <button id="pause" type="button" aria-pressed="false">Pause animation</button>
+  </div>
+</div>
+
+<main id="apps">
+
+<section class="band gapdrop" id="gapdrop">
+  <div class="wrap split">
+    <div class="copy">
+      <img class="icon" src="/assets/gapdrop-icon.webp" alt="" width="72" height="72">
+      <h2>Gapdrop</h2>
+      <p class="lead">A one-tap arcade game about timing. Drop the block through every gap while the bars speed up and the gaps shrink, split in two and start to slide.</p>
+      <p>Land it dead centre for a Perfect, chain Perfects for combo points, and climb the leaderboard. A run takes seconds and works offline.</p>
+      <div class="row">
+        <a class="key" href="https://apps.apple.com/app/id1011670103">App Store</a>
+        <a class="key" href="https://play.google.com/store/apps/details?id=com.bluenight.gapdrop">Google Play</a>
+      </div>
+      <fieldset id="skins">
+        <legend>Try a skin. It changes the moon as well.</legend>
+      </fieldset>
+      <p class="links"><a href="/gapdrop/support/">Gapdrop support</a><a href="/gapdrop/privacy/">Gapdrop privacy policy</a></p>
     </div>
-  </section>
-
-  <section class="card">
-    <h2>Hydri</h2>
-    <p>A water reminder and tracker: log water in one tap from widgets, your Lock Screen, reminders and Apple Watch, with a daily goal that adapts to heat and workouts.</p>
-    <div class="links">
-      <a href="/hydri/support/">Support</a>
-      <a href="/hydri/privacy/">Privacy Policy</a>
+    <div class="phones pair">
+      <img src="/assets/gapdrop-home.webp" alt="Gapdrop home screen with the logo, a Play button, and Shop, Missions and Ranks" width="640" height="1391" loading="lazy">
+      <img src="/assets/gapdrop-play.webp" alt="A Gapdrop run: a yellow block falls through a gap in a row of blue bars, score 44, combo 9" width="640" height="1391" loading="lazy">
     </div>
-  </section>
+  </div>
+</section>
 
-  <footer>Contact: <a href="mailto:support.bluenightstudio@gmail.com">support.bluenightstudio@gmail.com</a></footer>
+<!-- Hydri: hidden until it is on the App Store
+<section class="band hydri" id="hydri">
+  <div class="water" id="water" aria-hidden="true"><svg viewBox="0 0 2400 60" preserveAspectRatio="none"><path d="M0 30Q150 0 300 30T600 30T900 30T1200 30T1500 30T1800 30T2100 30T2400 30V60H0Z"/></svg></div>
+  <div class="wrap split flip">
+    <div class="copy">
+      <img class="icon" src="/assets/hydri-icon.webp" alt="" width="72" height="72">
+      <h2>Hydri</h2>
+      <p class="lead">A water reminder and tracker that logs a drink in one tap, from wherever you already are: a widget, your Lock Screen, a reminder, Siri or Apple Watch.</p>
+      <p>The daily goal starts from your weight. With Premium it also adapts to hot days and workouts.</p>
+      <div class="pour">
+        <p class="count"><output id="ml">1,218</output> <span>of 2,400 ml</span></p>
+        <div class="row" role="group" aria-label="Pour some water">
+          <button type="button" data-ml="150">+150</button>
+          <button type="button" data-ml="250">+250</button>
+          <button type="button" data-ml="500">+500</button>
+          <button type="button" class="quiet" id="empty">Empty the glass</button>
+        </div>
+        <p id="goal" role="status">Pour a glass and watch the water rise.</p>
+      </div>
+      <p class="soon">Coming soon to iPhone and Apple Watch</p>
+      <p class="links"><a href="/hydri/support/">Hydri support</a><a href="/hydri/privacy/">Hydri privacy policy</a></p>
+    </div>
+    <div class="phones three">
+      <img src="/assets/hydri-lock.webp" alt="Hydri on the Lock Screen: a progress ring, and a reminder that logs 250 or 500 ml" width="640" height="1391" loading="lazy">
+      <img src="/assets/hydri-today.webp" alt="Hydri Today screen: 1,218 of 2,400 ml, with buttons for a cup, a glass and a bottle" width="640" height="1391" loading="lazy">
+      <img src="/assets/hydri-watch.webp" alt="Hydri widgets, Control Center button and Apple Watch app" width="640" height="1391" loading="lazy">
+    </div>
+  </div>
+</section>
+-->
+
+<section class="band clyro" id="clyro">
+  <div class="wrap split">
+    <div class="copy">
+      <img class="icon" src="/assets/clyro-icon.webp" alt="" width="72" height="72">
+      <h2>Clyro</h2>
+      <p class="lead">A voice recorder that cleans up what it records. Take out fans, keyboard clicks and room hum, even out the volume, trim and share.</p>
+      <p>All of it happens on your iPhone or iPad. Clyro also saves as it records, so a take survives if the app is closed halfway through.</p>
+      <p class="soon">Coming soon to iPhone and iPad</p>
+      <p class="links"><a href="/clyro/support/">Clyro support</a><a href="/clyro/privacy/">Clyro privacy policy</a></p>
+    </div>
+    <div class="phones pair">
+      <img src="/assets/clyro-record.webp" alt="Clyro recording, with a live waveform and a timer at 1 minute 27 seconds" width="640" height="1391" loading="lazy">
+      <img src="/assets/clyro-enhance.webp" alt="Clyro Enhance screen with switches for background noise and voice clarity" width="640" height="1391" loading="lazy">
+    </div>
+  </div>
+  <div class="clean">
+    <canvas id="wave" aria-hidden="true"></canvas>
+    <div class="wrap dial">
+      <label for="strength">Remove background noise</label>
+      <input id="strength" type="range" min="0" max="100" value="35">
+      <output id="level" for="strength"></output>
+    </div>
+  </div>
+</section>
+
+<section class="band deal">
+  <div class="wrap">
+    <h2>The useful part is free, and you never have to subscribe</h2>
+    <table>
+      <thead><tr><th scope="col">App</th><th scope="col">Free, with ads</th><th scope="col">Pay once for</th><th scope="col">Your data</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Gapdrop</th><td data-l="Free, with ads">The whole game</td><td data-l="Pay once for">No full-screen ads between runs</td><td data-l="Your data">Scores, coins and skins stay on your phone</td></tr>
+<!-- Hydri: hidden until it is on the App Store
+        <tr><th scope="row">Hydri</th><td data-l="Free, with ads">Logging, widgets, Apple Watch, Siri and reminders</td><td data-l="Pay once for">Premium for life: smart goal, full history, no ads</td><td data-l="Your data">Drinks stay on your device and in your own iCloud</td></tr>
+-->
+        <tr><th scope="row">Clyro</th><td data-l="Free, with ads">Recording, trimming, and noise removal up to 10 minutes</td><td data-l="Pay once for">Pro for life: any length, loudness presets, no ads</td><td data-l="Your data">Recordings stay on your device</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Clyro also offers monthly and yearly plans. The free versions are paid for by ads, and each app’s privacy policy lists what the app and its ad partners collect: <a href="/gapdrop/privacy/">Gapdrop</a>, <a href="/clyro/privacy/">Clyro</a>.</p>
+  </div>
+</section>
+
 </main>
+
+<footer class="end">
+  <canvas id="town" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2>Found a bug, or have an idea?</h2>
+    <p>Write to us. Your phone model and its iOS or Android version help a lot.</p>
+    <a class="mail" href="mailto:support.bluenightstudio@gmail.com">support.bluenightstudio<wbr>@gmail.com</a>
+    <p class="sign"><i class="moon"></i>BlueNight Studio</p>
+  </div>
+</footer>
 </body>
 </html>
