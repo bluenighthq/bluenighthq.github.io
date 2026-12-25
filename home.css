@@ -73,7 +73,7 @@ nav img { border-radius: 7px; }
 .gapdrop .icon { outline: 1px solid #333; }
 .gapdrop p { color: #d6d6d6; }
 .gapdrop .lead { color: #fff; }
-.gapdrop .key { min-width: 132px; text-align: center; }
+.gapdrop .key, .clyro .key { min-width: 132px; text-align: center; }
 fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .copy > fieldset { margin-top: 34px; }
 legend { padding: 0 0 10px; font-weight: 600; }
@@ -104,7 +104,7 @@ fieldset i { width: 22px; height: 22px; background: var(--c); border-radius: var
 .clyro .pair { align-items: start; height: clamp(430px, 42vw, 580px); padding-top: 8px; }
 .clyro .pair img:nth-child(2) { margin-top: 64px; }
 .clyro p { color: #c3cfeb; }
-.clyro .lead, .clyro .soon { color: #fff; }
+.clyro .lead { color: #fff; }
 .clean { position: relative; background: #0a1a45; padding-bottom: 40px; }
 #wave { display: block; width: 100%; height: clamp(170px, 20vw, 270px); }
 .dial { display: grid; grid-template-columns: auto minmax(0, 1fr) 6.5em; gap: 8px 24px; align-items: center; font-size: 1.125rem; font-weight: 600; }
